@@ -1,0 +1,19 @@
+{
+  "name": "iris-video-cutter",
+  "version": "1.0.0",
+  "description": "Pemotong video presisi dengan backend SQL lokal",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "vite build",
+    "preview": "node server.js",
+    "server": "node server.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

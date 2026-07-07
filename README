@@ -1,0 +1,47 @@
+{
+  "title": "📄 README.md — Iris (Pemotong Video Presisi)",
+  "items": [
+    {
+      "title": "Preview & Cara Pakai README Ini",
+      "icon": "📋",
+      "subtitle": "Salin blok markdown di bawah ke file README.md",
+      "content": "Salin seluruh konten dari tiap section di bawah ini secara berurutan ke dalam file bernama **`README.md`** di root proyek Anda. Setiap section adalah bagian dari satu file README utuh.\n\n> 💡 Buka tiap section, salin isinya, dan gabungkan menjadi satu file.",
+      "defaultExpanded": true
+    },
+    {
+      "title": "1. Header, Badges & Deskripsi",
+      "icon": "🎬",
+      "content": "```markdown\n# 🎬 Iris — Pemotong Video Presisi\n\n> Iris video panjang jadi beberapa bagian, presisi hingga per detik — **langsung di browser Anda**.\n\n![Status](https://img.shields.io/badge/status-ready-35D399)\n![License](https://img.shields.io/badge/license-MIT-FF5A36)\n![No Backend](https://img.shields.io/badge/backend-none-8B94A6)\n![Powered by](https://img.shields.io/badge/powered%20by-FFmpeg.wasm-FFB020)\n\n**Iris** adalah aplikasi web satu-file untuk memotong satu video panjang menjadi\nbeberapa bagian dengan durasi yang dapat ditentukan sendiri. Contoh: video 30 menit\ndapat dipecah otomatis menjadi 6 bagian @ 5 menit.\n\nSeluruh proses berjalan **100% di perangkat Anda** melalui FFmpeg (WebAssembly).\nTidak ada file yang diunggah ke server mana pun — aman untuk video pribadi dan\ntanpa batas ukuran dari sisi backend.\n```"
+    },
+    {
+      "title": "2. Fitur Utama",
+      "icon": "✨",
+      "content": "```markdown\n## ✨ Fitur Utama\n\n- 🔒 **Privasi penuh** — video diproses lokal di browser, tidak pernah diunggah ke server.\n- 📥 **Drag & drop** atau klik untuk memilih file video.\n- ⏱️ **Durasi bebas** — tentukan panjang tiap bagian dalam menit & detik.\n- 📊 **Timeline visual** — lihat jumlah & posisi potongan sebelum diproses.\n- ⚡ **Dua mode pemotongan:**\n  - **Cepat** — tanpa render ulang (`-c copy`), ringan untuk video berdurasi jam-an.\n  - **Presisi tinggi** — render ulang (libx264/AAC) agar titik potong tepat per detik.\n- 👁️ **Pratinjau** tiap hasil potongan langsung di browser.\n- 💾 **Unduh** per bagian atau **semua sekaligus dalam .ZIP**.\n- 🎨 **UI modern** — dark theme, responsif, mendukung aksesibilitas & reduced-motion.\n- 📼 **Format didukung** — MP4, MOV, MKV, WebM, AVI.\n```"
+    },
+    {
+      "title": "3. Teknologi yang Digunakan",
+      "icon": "🛠️",
+      "content": "```markdown\n## 🛠️ Teknologi\n\n| Komponen        | Teknologi                                   |\n|-----------------|---------------------------------------------|\n| Pemrosesan video | [FFmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) `@0.12.10` |\n| Utilitas FFmpeg | `@ffmpeg/util` `@0.12.1`                     |\n| Kompresi ZIP    | [JSZip](https://stuk.github.io/jszip/) `3.10.1` |\n| Font            | Space Grotesk, Inter, JetBrains Mono (Google Fonts) |\n| UI              | HTML + CSS murni (tanpa framework)          |\n\nSemua dependensi dimuat via CDN (esm.sh / unpkg / cdnjs) —\n**tidak perlu build step atau instalasi npm**.\n```"
+    },
+    {
+      "title": "4. Cara Menjalankan",
+      "icon": "🚀",
+      "content": "```markdown\n## 🚀 Cara Menjalankan\n\nKarena FFmpeg.wasm memerlukan header **COOP/COEP** (SharedArrayBuffer),\ndisarankan menjalankan lewat server lokal, bukan membuka file langsung (`file://`).\n\n### Opsi 1 — Python (paling mudah)\n```bash\npython -m http.server 8080\n```\nLalu buka `http://localhost:8080/index.html`\n\n### Opsi 2 — Node.js (serve)\n```bash\nnpx serve .\n```\n\n### Opsi 3 — Server bawaan proyek\n```bash\nnode server.js\n```\nLalu buka `http://localhost:4173`\n\n### Opsi 4 — VS Code\nGunakan ekstensi **Live Server**, lalu klik \"Go Live\".\n\n> ⚠️ **Catatan:** Jika FFmpeg gagal dimuat, kemungkinan browser memblokir\n> SharedArrayBuffer. Tambahkan header berikut pada server Anda:\n> ```\n> Cross-Origin-Opener-Policy: same-origin\n> Cross-Origin-Embedder-Policy: require-corp\n> ```\n```"
+    },
+    {
+      "title": "5. Panduan Penggunaan (Step-by-Step)",
+      "icon": "📖",
+      "content": "```markdown\n## 📖 Cara Menggunakan\n\n1. **Unggah video** — seret file ke area dropzone atau klik untuk memilih.\n2. **Cek info file** — durasi, ukuran, resolusi, dan format ditampilkan otomatis.\n3. **Atur panjang bagian** — isi menit & detik (mis. 5 mnt 0 dtk).\n4. **Pilih mode** — *Cepat* untuk kecepatan, *Presisi tinggi* untuk akurasi.\n5. **Lihat timeline** — jumlah bagian dihitung otomatis & divisualisasikan.\n6. **Klik \"Proses & potong video\"** — pantau progress bar & log.\n7. **Ambil hasil** — pratinjau, unduh satuan, atau unduh semua dalam .zip.\n```"
+    },
+    {
+      "title": "6. Perbandingan Mode & Rekomendasi",
+      "icon": "⚖️",
+      "content": "```markdown\n## ⚖️ Cepat vs Presisi Tinggi\n\n| Aspek            | Mode Cepat            | Mode Presisi Tinggi        |\n|------------------|-----------------------|----------------------------|\n| Metode           | Copy stream (`-c copy`)| Render ulang (libx264/AAC) |\n| Kecepatan        | Sangat cepat ⚡        | Lebih lambat 🐢            |\n| Beban memori     | Ringan                | Berat                      |\n| Akurasi potong   | ± keyframe terdekat   | Tepat per detik ✅         |\n| Cocok untuk      | Video panjang (jam-an)| Potongan yang harus presisi|\n\n**Rekomendasi:** Untuk video >2 GB, gunakan mode **Cepat** agar hemat memori browser.\n```"
+    },
+    {
+      "title": "7. Struktur & Lisensi",
+      "icon": "📁",
+      "content": "```markdown\n## 📁 Struktur Proyek\n\n```\niris/\n├── index.html     # Seluruh aplikasi (HTML + CSS + JS dalam satu file)\n└── README.md      # Dokumentasi ini\n```\n\n## 🌐 Kompatibilitas Browser\n\n- ✅ Chrome / Edge (terbaru)\n- ✅ Firefox (terbaru)\n- ⚠️ Safari — dukungan FFmpeg.wasm terbatas\n\n## ⚠️ Keterbatasan\n\n- Bergantung pada memori browser; file sangat besar bisa membebani RAM.\n- Membutuhkan koneksi internet untuk memuat library dari CDN.\n- Mode Presisi tinggi memakan waktu & sumber daya lebih besar.\n\n## 📜 Lisensi\n\nDirilis di bawah [Lisensi MIT](LICENSE). Bebas digunakan & dimodifikasi.\n\n---\n\n<p align=\"center\">Dibuat dengan ❤️ menggunakan FFmpeg.wasm — berjalan sepenuhnya di browser Anda.</p>\n```"
+    }
+  ]
+}

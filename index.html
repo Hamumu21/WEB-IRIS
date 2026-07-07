@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris - Pemotong Video Presisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <div class="brand-name">Iris</div>
+        <div class="brand-tag">Pemotong video presisi, diproses di server lokal</div>
+      </div>
+    </div>
+    <div class="privacy-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+      Data diproses di server lokal
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Segmentasi video otomatis</p>
+      <h1 class="headline">Iris video panjang jadi <em>beberapa bagian</em>, presisi hingga per detik.</h1>
+      <p class="sub">Unggah video berdurasi berapa pun, tentukan panjang tiap bagian, dan Iris akan memotongnya secara otomatis.</p>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Pilih atau seret file video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <div class="dz-title">Seret file video ke sini, atau klik untuk memilih</div>
+        <div class="dz-sub">Mendukung MP4, MOV, MKV, WebM, AVI - durasi berapa pun</div>
+        <input type="file" id="fileInput" accept="video/*">
+      </div>
+      <div class="dz-note">Video berukuran besar (&gt;2&nbsp;GB) sebaiknya gunakan mode Cepat agar hemat memori browser.</div>
+    </section>
+
+    <section id="workArea" style="display:none;">
+      <div class="panel">
+        <p class="panel-title">File sumber</p>
+        <div class="file-row">
+          <video class="preview-player" id="mainPreview" controls></video>
+          <div class="file-meta">
+            <div class="file-name" id="fileName">-</div>
+            <dl class="meta-grid">
+              <dt>Durasi</dt><dd class="mono" id="metaDuration">-</dd>
+              <dt>Ukuran</dt><dd class="mono" id="metaSize">-</dd>
+              <dt>Resolusi</dt><dd class="mono" id="metaRes">-</dd>
+              <dt>Format</dt><dd class="mono" id="metaFormat">-</dd>
+            </dl>
+            <button class="change-file" id="changeFileBtn" type="button">Ganti file</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Pengaturan potongan</p>
+
+        <div class="split-method-row">
+          <div class="field">
+            <label>Cara menentukan potongan</label>
+            <div class="mode-toggle" role="group" aria-label="Cara menentukan potongan">
+              <button type="button" id="splitAuto" class="active">Otomatis</button>
+              <button type="button" id="splitCustom">Manual</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auto-split-panel show" id="autoSplitPanel">
+          <div class="config-grid">
+            <div class="field">
+              <label for="segMin">Panjang tiap bagian</label>
+              <div class="duration-input">
+                <input type="number" id="segMin" min="0" value="5" inputmode="numeric"><span>mnt</span>
+                <input type="number" id="segSec" min="0" max="59" value="0" inputmode="numeric"><span>dtk</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>Mode pemotongan</label>
+              <div class="mode-toggle" role="group" aria-label="Mode pemotongan">
+                <button type="button" id="modeFast" class="active">Cepat</button>
+                <button type="button" id="modePrecise">Presisi tinggi</button>
+              </div>
+            </div>
+            <div class="result-count">
+              <div class="num" id="segCount">6</div>
+              <div class="lbl">bagian akan dibuat</div>
+            </div>
+          </div>
+          <p class="mode-hint" id="modeHint">Cepat: memotong tanpa render ulang, sangat ringan untuk video berdurasi panjang. Titik potong mengikuti keyframe terdekat, jadi durasi tiap bagian bisa meleset sepersekian detik.</p>
+        </div>
+
+        <div class="custom-split-panel" id="customSplitPanel">
+          <p class="mode-hint">Manual: tentukan sendiri titik-titik potong (menit &amp; detik). Video akan dipotong tepat di titik-titik yang kamu tambahkan, sehingga panjang tiap bagian bisa berbeda-beda.</p>
+          <div class="custom-point-add">
+            <div class="duration-input">
+              <input type="number" id="customMin" min="0" value="0" inputmode="numeric"><span>mnt</span>
+              <input type="number" id="customSec" min="0" max="59" value="0" inputmode="numeric"><span>dtk</span>
+            </div>
+            <button type="button" class="btn-secondary" id="addCustomPointBtn">+ Tambah titik potong</button>
+          </div>
+          <div class="custom-point-list" id="customPointList">
+            <div class="custom-point-empty">Belum ada titik potong ditambahkan.</div>
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-track" id="timelineTrack"></div>
+          <div class="timeline-ranges" id="timelineRanges"></div>
+          <div class="timeline-foot">
+            <span id="tlStart">00:00</span>
+            <span id="tlEnd">00:00</span>
+          </div>
+        </div>
+
+        <div class="process-row">
+          <button class="btn-primary" id="processBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Proses &amp; potong video
+          </button>
+          <button class="btn-secondary" id="cancelBtn" type="button" style="display:none;">Batalkan</button>
+        </div>
+
+        <div class="progress-block" id="progressBlock">
+          <div class="progress-stage">
+            <span class="stage-name" id="stageName">Menyiapkan mesin pemroses...</span>
+            <span id="stagePct" class="mono">0%</span>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill indeterminate" id="progressFill"></div></div>
+          <div class="log-line" id="logLine"></div>
+        </div>
+      </div>
+
+      <div class="panel results-panel" id="resultsPanel">
+        <div class="results-head">
+          <div>
+            <h3>Hasil potongan</h3>
+            <div class="sub" id="resultsSub">-</div>
+          </div>
+          <div class="results-actions">
+            <button class="zip-btn" id="zipBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              Unduh semua (.zip)
+            </button>
+            <div class="quality-control" title="Mengubah kualitas semua bagian hasil potongan sekaligus (video akan diproses ulang di server)">
+              <label for="qualitySelect">Kualitas</label>
+              <select id="qualitySelect">
+                <option value="original">Asli</option>
+                <option value="high">Tinggi (1080p)</option>
+                <option value="medium">Sedang (720p)</option>
+                <option value="low">Rendah (480p)</option>
+              </select>
+            </div>
+            <div class="layout-toggle" role="group" aria-label="Tata letak hasil">
+              <button type="button" class="layout-btn active" data-layout="list" title="Tata letak daftar" aria-label="Tata letak daftar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              </button>
+              <button type="button" class="layout-btn" data-layout="grid" title="Tata letak petak" aria-label="Tata letak petak">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="seg-list" id="segList"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="preview-modal" id="previewModal">
+  <div class="preview-modal-inner">
+    <video id="modalVideo" controls autoplay></video>
+    <button class="pm-close" id="modalClose" type="button">Tutup</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Iris - diproses di backend server lokal.</span>
+    <span>Mode Presisi memproses per segmen agar lebih stabil untuk file besar.</span>
+  </div>
+</footer>
+
+</body>
+</html>
